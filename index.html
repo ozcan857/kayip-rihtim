@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayıp Rıhtım</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust-serit">
+  <div class="kapsayici ust-serit-ici">
+    <a class="marka" href="#">
+      <span class="marka-adi">Kayıp Rıhtım</span>
+      <span class="marka-aciklamasi">Türk masalları seçkisi</span>
+    </a>
+    <div class="tema-grubu">
+      <button class="tema-dugmesi" data-value="day" aria-pressed="false"><span class="tema-noktasi"></span>Gündüz</button>
+      <button class="tema-dugmesi" data-value="sepia" aria-pressed="true"><span class="tema-noktasi"></span>Sepya</button>
+      <button class="tema-dugmesi" data-value="night" aria-pressed="false"><span class="tema-noktasi"></span>Gece</button>
+    </div>
+  </div>
+</header>
+
+<main class="kapsayici">
+  <section id="collection">
+    <div class="giris">
+      <h1>Bir varmış,<br><em>bir yokmuş.</em></h1>
+      <p class="giris-metni">Kimi bir yolculuk, kimi bir tutam bilgelik.</p>
+    </div>
+    <div class="masal-listesi" id="story-grid"></div>
+    <div class="secki-sonu">
+      <p>Gökten üç elma düşmüş…</p>
+      <span>Biri anlatana, biri dinleyene, biri de okuyana.</span>
+    </div>
+  </section>
+
+  <section id="reader" hidden>
+    <div class="okuma-ust-alani">
+      <a class="geri-baglantisi" href="#">← Bütün masallar</a>
+      <span id="reader-position" class="masal-sirasi"></span>
+    </div>
+    <div class="okuma-ayarlari">
+      <span>Yazı boyutu</span>
+      <div class="boyut-kontrolleri">
+        <button id="smaller" class="boyut-dugmesi">A−</button>
+        <output id="font-size">21 px</output>
+        <button id="larger" class="boyut-dugmesi buyuk">A+</button>
+      </div>
+    </div>
+    <article class="okuma-alani">
+      <header class="masal-baslik-alani">
+        <span class="ust-baslik" id="story-theme"></span>
+        <h1 id="story-title"></h1>
+        <p id="story-intro" class="masal-giris-metni"></p>
+        <hr class="kisa-cizgi">
+      </header>
+      <div id="story-body" class="masal-metni"></div>
+      <div class="masal-sonu">❧</div>
+      <details class="kaynak-bilgisi">
+        <summary>Yararlanılan kaynak</summary>
+        <p id="source-note"></p>
+        <a id="source-link" target="_blank"></a>
+      </details>
+      <nav class="masal-gezinme" id="reader-nav"></nav>
+    </article>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
