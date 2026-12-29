@@ -26,6 +26,7 @@
     <div class="giris">
       <h1>Bir varmış,<br><em>bir yokmuş.</em></h1>
       <p class="giris-metni">Kimi bir yolculuk, kimi bir tutam bilgelik.</p>
+      <a href="#dil" class="dil-link">Masalların Dili <span aria-hidden="true">→</span></a>
     </div>
     <div class="masal-listesi" id="story-grid"></div>
     <div class="secki-sonu">
@@ -39,14 +40,16 @@
       <a class="geri-baglantisi" href="#">← Bütün masallar</a>
       <span id="reader-position" class="masal-sirasi"></span>
     </div>
-    <div class="okuma-ayarlari">
+    <div class="araclar"><div class="okuma-ayarlari">
       <span>Yazı boyutu</span>
       <div class="boyut-kontrolleri">
-        <button id="smaller" class="boyut-dugmesi">A−</button>
+        <button aria-label="Yazıyı küçült" id="smaller" class="boyut-dugmesi">A−</button>
         <output id="font-size">21 px</output>
-        <button id="larger" class="boyut-dugmesi buyuk">A+</button>
+        <button aria-label="Yazıyı büyüt" id="larger" class="boyut-dugmesi buyuk">A+</button>
       </div>
     </div>
+    <button id="toggle" aria-pressed="false" aria-controls="story-body">Sözlük <span>Kapalı</span></button></div>
+    <p id="ipucu" hidden>Altı çizili kelimelere dokunarak anlamlarına bakabilirsin.</p>
     <article class="okuma-alani">
       <header class="masal-baslik-alani">
         <span class="ust-baslik" id="story-theme"></span>
@@ -54,18 +57,40 @@
         <p id="story-intro" class="masal-giris-metni"></p>
         <hr class="kisa-cizgi">
       </header>
+      <a class="atla" href="#oneri" id="skip">Masal sonuna geç</a>
       <div id="story-body" class="masal-metni"></div>
       <div class="masal-sonu">❧</div>
       <details class="kaynak-bilgisi">
         <summary>Yararlanılan kaynak</summary>
         <p id="source-note"></p>
-        <a id="source-link" target="_blank"></a>
+        <a id="source-link" target="_blank" rel="noopener noreferrer"></a>
       </details>
+      <aside id="oneri" tabindex="-1"></aside>
       <nav class="masal-gezinme" id="reader-nav"></nav>
     </article>
   </section>
 
+  <section id="dil" hidden>
+    <div class="okuma-ust-alani"><a href="#" class="geri-baglantisi">← Bütün masallar</a></div>
+    <header><h1>Masalların Dili</h1><p>Sekiz masalda 9.634 kelime. Bazıları tek bir hikâyede karşımıza çıkıyor, bazıları sekizinde de bize eşlik ediyor.</p></header>
+    <div id="grafikler"></div>
+    <a class="dil-link" href="#">← Bütün masallar</a>
+  </section>
 </main>
+<dialog id="sozluk" aria-labelledby="kelime">
+  <div class="ust"><h2 id="kelime"></h2><button aria-label="Kapat" class="kapat">×</button></div>
+  <div role="tablist" aria-label="Kelime bilgisi">
+    <button role="tab" id="t0" aria-controls="panel">Sözlük</button>
+    <button role="tab" id="t1" aria-controls="panel">Vikipedi</button>
+    <button role="tab" id="t2" aria-controls="panel">Masallarda</button>
+  </div>
+  <div id="panel" role="tabpanel" aria-live="polite" tabindex="0"></div>
+</dialog>
+<dialog id="buyut" aria-label="Grafik ayrıntısı">
+  <button class="kapat" aria-label="Kapat">×</button><div tabindex="0"><img alt=""></div>
+</dialog>
+<script src="veri.js"></script>
 <script src="script.js"></script>
+<script src="okur.js"></script>
 </body>
 </html>

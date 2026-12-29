@@ -4,35 +4,29 @@ Programlamaya Giriş dersi kapsamında hazırlanmış, genel okuyucuya yönelik 
 
 **Hazırlayan:** Özcan Atiş — 86240023, Görsel İletişim Tasarımı
 
-## Dosya yapısı
+## Siteyi açma
 
-```text
-index.html    → Sayfanın HTML yapısı ve harici dosya bağlantıları
-style.css     → Renkler, yazı tipleri, yerleşim ve duyarlı tasarım
-script.js     → Masal verileri, gezinme, tema ve yazı boyutu işlemleri
-README.md     → Proje açıklaması ve çalıştırma bilgileri
-```
+ZIP’i çıkarıp klasörün içindeki index.html dosyasını güncel bir tarayıcıda açın. Dosyaları aynı dizin yapısında tutun. Kurulum veya sunucu gerekmez. Ana sayfadan **Masalların Dili** bölümünü açabilir, dört grafiği büyütebilir veya verileri tablo olarak okuyabilirsiniz. Süreler dakikada 200 kelime üzerinden yukarı yuvarlanmıştır.
 
-## Nasıl çalıştırılır?
+## Sözlük
 
-1. GitHub'da **Code → Download ZIP** ile deponun tamamını indirin.
-2. ZIP dosyasını çıkarın.
-3. `index.html`, `style.css` ve `script.js` dosyalarını aynı klasörde tutun.
-4. `index.html` dosyasını Safari, Chrome veya başka bir güncel tarayıcıda açın.
+Üç Turunçlar’ı açın. Yazı boyutu ayarının yanındaki Sözlük düğmesine basıp “şehzade”yi seçin. Sekmeler arasında tıklayarak veya sağ ve sol oklarla geçin. Esc ile kapatın.
 
-Kurulum, paket yükleme veya sunucu gerekmez. Yalnızca HTML dosyasını indirmek yeterli değildir: görünüm için CSS, masal listesi ve etkileşimler için JavaScript dosyası da gereklidir. Üç dosya birlikte bulunduğunda temel okuma işlevleri internet olmadan çalışır. Kaynak sitelerine ve YouTube'a gitmek internet bağlantısı gerektirir.
+- Sözlük sekmesi, [Vikisözlük](https://tr.wiktionary.org) için MediaWiki action=parse isteği gönderir. Türkçe bölümündeki en fazla üç tanımı düz metne dönüştürür. Birden fazla anlam varsa bağlamı okur değerlendirir.
+- Vikipedi sekmesi, [Türkçe Vikipedi](https://tr.wikipedia.org) üzerinden action=query ile giriş metnini alır. İlk paragrafın en fazla 380 karakterini gösterir. Anlam ayrımı sayfalarını eler. Her sözlük maddesinin ansiklopedik karşılığı yoktur. Yakın bir kavram kullanıldığında “İlgili madde” başlığı, uygun sayfa yoksa arama bağlantısı görünür.
+- Masallarda sekmesi, aranan kelimenin tanımlı biçimlerini sekiz metinde arar ve ilk eşleşmeye götürür. Örneğin “heybe” ile “heybesine” birlikte bulunur. Bu arama, Colab’daki ayrı yazılış sayımından farklıdır.
 
-## Özellikler
+İki kaynağı seçmemin nedeni okurun hem kelimenin anlamına hem de kavramın geçmişine masaldan ayrılmadan bakabilmesi. API anahtarı gerekmez. Seçilen başlık ilgili servise gönderilir. Yanıtlar oturum içinde bellekte tutulur. Kaynak ve lisans bağlantıları önizlemelerde yer alır. İnternet yoksa yerel açıklamalar, masal araması, grafikler ve okuma özellikleri çalışır. Sözlük 41 seçili madde ve elle eşleştirilmiş biçimlerle sınırlıdır.
 
-- Sekiz masalın tam metni ve her masalın altında açılır kapanır kaynak bilgisi.
-- Ana listeden masal seçimi, listeye dönüş, önceki ve sonraki masala geçiş.
-- Gündüz, sepya ve gece temaları.
-- Başlangıçta 21 px yazı boyutu; 14–29 px sınırları içinde 2 px adımlarla ayarlama.
-- Georgia ve Arial başta olmak üzere cihazdaki sistem yazı tipleri ve yedekleri.
-- Ortalanmış, genişliği sınırlı okuma sütunu.
-- Geniş ekranda iki, 520 px ve altındaki alanlarda tek sütunlu masal listesi.
+## Masalların Dili
 
-Tema ve yazı boyutu bu sürümde kalıcı olarak kaydedilmez; sayfa yeniden yüklendiğinde başlangıç ayarlarına döner. Ayrı HTML alt sayfaları yerine adresin `#masal/...` bölümüyle aynı belgedeki okuma alanı güncellenir.
+Okur seçim yaparken masalların uzunluklarını, okurken sözlükte anlamları, masalın sonunda ise kelime kullanımı en yakın hikâyeyi görebilir. Sıklık tablosu toplam tekrarı, kelime bulutu ise bir sözcüğün kaç masalda geçtiğini gösterir. Isı haritası seçkideki 28 ikiliyi birer kez gösterir. Öneride TF-IDF vektörleri arasındaki en yüksek kosinüs benzerliğini esas aldım. Bu puan olay örgüsünün benzerliğini veya okurun masalı beğenme olasılığını ölçmez.
+
+## Colab ve dosyalar
+
+Kayip_Rihtim_Final_Hafif.ipynb dosyasını Google Colab’a yükleyip Tümünü çalıştır seçeneğini kullanın. Notebook sekiz masalı içerir. Kelime sıklığı, TF-IDF ile anahtar kelimeler ve kosinüs benzerliği sonuçlarını üretir. Son hücre dört PNG ve iki JSON içeren arşivi indirir.
+
+grafikler/ ve analiz/ Colab’dan çıkan dosyalardır. veri.js yerel dosya olarak açıldığında da sonuçların okunabilmesi için JSON verisinin kopyasını, süreleri ve en yakın masal dizinlerini içerir. Analiz değişirse üçü de güncellenmelidir. script.js masal metinlerini ve gezinmeyi, okur.js sözlüğü ve grafiklerin sunumunu, style.css üç temanın görünümünü yönetir. Kod geliştirme ve testlerde Codex desteği kullanılmıştır.
 
 ## Masallar ve yararlanılan kaynaklar
 
@@ -45,15 +39,9 @@ Tema ve yazı boyutu bu sürümde kalıcı olarak kaydedilmez; sayfa yeniden yü
 - **Ali Cengiz Oyunu:** Türk Folklor Araştırmaları Dergisi, 1953, sayı: 46, der., Selâmi Münir Yurdatap. [Yararlanılan sayfa](https://bilgebaba.com/alicengiz-oyunu).
 - **Keloğlan ve Altın Bülbül:** Türk Folklor Araştırmaları Dergisi, 1969, sayı: 240 [Yararlanılan sayfa](https://www.kulturportali.gov.tr/portal/keloglanvealtinbulbulmasali).
 
-## Sunum videosu
+## Vize arşivi
 
-[Vize sunumunu izle](https://youtu.be/AQAaNiV5dAc)
-
-Video ilk vize sürümünün tanıtımıdır. Bu ödevde yapılan değişiklik, CSS ve JavaScript'in harici dosyalara taşınmasıdır.
-
-## Kullanılan araçlar
-
-HTML, CSS ve JavaScript. Kod geliştirme, açıklama ve harici dosyalara ayırma işlemlerinde Codex desteğinden yararlanılmıştır. Önizleme ve denemelerde CodePen kullanılmıştır. Harici JavaScript kütüphanesi veya internetten yüklenen yazı tipi kullanılmamaktadır.
+Bu depodaki `index.html` final sürümünü açar. İlk teslimin [tek dosyalık sitesi](kayip-rihtim.html), [vize raporu](86240023_OzcanAtis_vize.pdf), [rapor kaynağı](main.tex), [ekran görüntüleri](rapor-gorseller/) ve [vize sunumu](https://youtu.be/AQAaNiV5dAc) korunmuştur. [Finalden önceki site sürümü](https://github.com/ozcan857/kayip-rihtim/tree/e87e91298933efdf8c05ced7c92dd0afff22014f) de Git geçmişinde yer alır.
 
 ## Depo
 

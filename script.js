@@ -695,7 +695,7 @@ stories.forEach((story, index) => {
         <span class="kart-temasi">${story.theme}</span>
         <h3>${story.title}</h3>
         <p class="kart-aciklamasi">${story.intro}</p>
-        <span class="kart-oku">Masalı oku</span>
+        <span class="kart-oku">Masalı oku</span><span class="sure" title="Dakikada 200 kelime üzerinden">Yaklaşık ${okuma[story.id][0]} dk</span>
       </div>
     </a>`;
 });
@@ -711,11 +711,15 @@ function showStory(index) {
   document.getElementById('story-intro').textContent = story.intro;
   document.getElementById('reader-position').textContent =
     String(index + 1).padStart(2, '0') + ' / ' + total + ' masal';
-  document.getElementById('story-body').innerHTML =
-    story.paragraphs.map(text => `<p>${text}</p>`).join('');
+  renderText(index);
+  const yakin = stories[okuma[story.id][1]];
+  document.getElementById('oneri').innerHTML = `
+    <p>Kelime kullanımı bu masala en yakın olan hikâye</p>
+    <a href="#masal/${yakin.id}">${yakin.title} →</a>
+    <a class="incele" href="#dil/benzerlik">Karşılaştırmayı incele</a>`;
   document.getElementById('source-note').textContent = story.sourceNote;
   document.getElementById('source-link').href = story.source;
-  document.getElementById('source-link').textContent = story.sourceName + ' ↗';
+  document.getElementById('source-link').textContent = story.sourceName.replace(' · ', ' — ') + ' ↗';
   reader.querySelector('details').open = false;
 
   let links = '';
@@ -726,25 +730,47 @@ function showStory(index) {
     links += `<a class="sonraki" href="#masal/${next.id}"><small>Sonraki masal</small>${next.title} →</a>`;
   }
   document.getElementById('reader-nav').innerHTML = links;
-  document.title = story.title + ' · Kayıp Rıhtım';
+  document.title = story.title + ' | Kayıp Rıhtım';
 }
 
 function route() {
-  const hash = location.hash;
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const [hash, query] = location.hash.split('?');
+  const params = new URLSearchParams(query);
+  const par = params.get('p');
+  const dil = hash === '#dil' || hash.startsWith('#dil/');
+  document.getElementById('dil').hidden = !dil;
   const index = stories.findIndex(story => hash === '#masal/' + story.id);
 
-  collection.hidden = index !== -1;
+  collection.hidden = dil || index !== -1;
   reader.hidden = index === -1;
 
   if (index !== -1) {
     showStory(index);
+  } else if (dil) {
+    document.title = 'Masalların Dili | Kayıp Rıhtım';
   } else {
-    document.title = 'Kayıp Rıhtım · Türk Masalları';
+    document.title = 'Kayıp Rıhtım | Türk Masalları';
   }
   window.scrollTo({top: 0, behavior: 'instant'});
+  let target = dil ? document.getElementById(hash.split('/')[1] || 'none') :
+      (index >= 0 && par ? document.getElementById('p'+par) : null);
+  if(dil && !target?.matches('figure')) target=null;
+  if(!dil && target && params.has('kelime')){
+    const term = params.get('kelime');
+    const word = [...target.querySelectorAll('.terim')].find(b=>lookup(b.textContent)?.[0]===term);
+    if(word) target=word;
+  }
+  if (target) {
+    target.scrollIntoView({behavior:'instant', block:dil ? 'start' : 'center'});
+    target.focus({preventScroll:true});
+  } else if (document.readyState === 'complete') {
+    const heading = document.querySelector('main section:not([hidden]) h1');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+  }
 }
 
 window.addEventListener('hashchange', route);
 
 applySettings();
-route();
